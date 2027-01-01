@@ -196,9 +196,18 @@ function draw() {
     ctx.beginPath(); ctx.arc(p.x, p.y, 2.6, 0, 7); ctx.fill();
   }
   if (sweeping && phase === "sliding") {
-    ctx.fillStyle = "rgba(31,122,77,.92)";
+    // badge below the "DELIVER FROM HERE" hack label (baseline H-36), no overlap
+    const label = "🧹 SWEEPING!";
     ctx.font = "bold 17px sans-serif"; ctx.textAlign = "center";
-    ctx.fillText("🧹 SWEEPING!", W / 2, H - 26);
+    const bw = ctx.measureText(label).width + 28, bh = 28;
+    const bx = W / 2 - bw / 2, by = H - 32;
+    ctx.fillStyle = "rgba(31,122,77,.92)";
+    ctx.beginPath();
+    if (ctx.roundRect) ctx.roundRect(bx, by, bw, bh, 15);
+    else ctx.rect(bx, by, bw, bh);
+    ctx.fill();
+    ctx.fillStyle = "#ffffff";
+    ctx.fillText(label, W / 2, by + 20);
   }
   drawAimPreview();
 }

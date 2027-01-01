@@ -97,8 +97,11 @@
   #matchBtn { background:rgba(255,255,255,.16); }
   #powerBar { position:relative; }
   .tick { position:absolute; top:-3px; bottom:-3px; width:2px; background:rgba(255,255,255,.85); }
-  #powerLabels { width:min(96vw,440px); position:relative; height:16px; margin:-4px 0 6px 52px; }
-  #powerLabels span { position:absolute; transform:translateX(-50%); font-size:10px; letter-spacing:1px; color:#8fb8d4; transition:color .1s; }
+  /* width matches the power bar itself (row minus POWER label + gap) so % align with ticks;
+     DRAW sits on a second row so it cannot collide with GUARD (ticks only 8% apart) */
+  #powerLabels { width:calc(min(96vw,440px) - 52px); position:relative; height:30px; margin:-4px 0 4px 52px; }
+  #powerLabels span { position:absolute; top:0; transform:translateX(-50%); font-size:10px; letter-spacing:1px; color:#8fb8d4; transition:color .1s; white-space:nowrap; }
+  #powerLabels #lblDraw { top:14px; }
   #powerLabels span.hot { color:#ffd75e; font-weight:800; }
 </style>
 </head>
